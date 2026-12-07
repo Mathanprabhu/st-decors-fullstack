@@ -8,6 +8,7 @@
     "server"
   ],
   "scripts": {
+    "start": "npm run start:server",
     "dev:showcase": "npm run dev --workspace showcase",
     "dev:admin": "npm run dev --workspace admin",
     "dev:server": "npm run dev --workspace server",
