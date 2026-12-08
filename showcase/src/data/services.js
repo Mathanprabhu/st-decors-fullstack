@@ -1,8 +1,11 @@
 import { Flower2, Sparkles, Gem, PartyPopper, Baby } from 'lucide-react';
+import { getCover } from './gallery';
 
-// `id` matches the gallery category, so a service card can show the newest photo you uploaded
-// for that category (see ServiceGrid). Without a photo the card shows a branded panel.
-const service = (id, title, description, icon, featured = false) => ({ id, title, description, icon, featured });
+// Service photos reuse the first gallery image of the matching category.
+const service = (id, title, description, icon, featured = false) => {
+  const cover = getCover(id);
+  return { id, title, description, icon, featured, image: cover.src, imageAlt: cover.alt };
+};
 
 export const SERVICES = [
   service(

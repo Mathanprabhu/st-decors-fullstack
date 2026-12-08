@@ -15,7 +15,7 @@ import useGalleryPhotos from '../hooks/useGalleryPhotos';
 import { pickFeatured } from '../lib/photos';
 import { SITE } from '../config/siteConfig';
 import { SERVICES } from '../data/services';
-import BrandPanel from '../components/BrandPanel';
+import { getImage } from '../data/gallery';
 
 
 const heroContainer = { hidden: {}, show: { transition: { staggerChildren: 0.18, delayChildren: 0.15 } } };
@@ -37,6 +37,7 @@ export default function Home() {
     'ST Decors creates elegant decorations for weddings, receptions, engagements, birthdays and baby showers. Making every celebration beautiful and memorable.'
   );
 
+  const introImage = getImage('reception-02');
   const featuredServices = SERVICES.filter((s) => s.featured);
   const { photos, status } = useGalleryPhotos();
   const featuredGallery = useMemo(() => pickFeatured(photos), [photos]);
@@ -45,15 +46,13 @@ export default function Home() {
     <PageTransition>
       {/* Hero */}
       <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-plum-dark via-plum to-magenta-dark">
-        {SITE.hero && (
-          <SmartImage
-            src={SITE.hero}
-            alt={SITE.heroAlt}
-            priority
-            bare
-            className="absolute inset-0 -z-20 h-full w-full object-cover"
-          />
-        )}
+        <SmartImage
+          src={SITE.hero}
+          alt={SITE.heroAlt}
+          priority
+          bare
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-plum-dark/70 via-plum-dark/40 to-plum-dark/75" />
         <motion.div
           className="container-x relative z-10 pb-20 pt-28 text-center"
@@ -88,7 +87,12 @@ export default function Home() {
           <Reveal className="relative mx-auto w-full max-w-md">
             <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-b-3xl rounded-t-[999px] border border-gold" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-b-3xl rounded-t-[999px] bg-plum/10">
-              <BrandPanel label="ST Decors" />
+              <SmartImage
+                src={introImage.src}
+                alt={introImage.alt}
+                label={introImage.title}
+                className="h-full w-full object-cover"
+              />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
