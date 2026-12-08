@@ -16,6 +16,11 @@ const connectionOptions = {
     ? { rejectUnauthorized: String(process.env.DB_SSL_REJECT_UNAUTHORIZED || 'true').toLowerCase() !== 'false' }
     : undefined,
 };
+console.log(
+  'MySQL connection target:',
+  connectionOptions.host,
+  connectionOptions.port
+);
 
 export const pool = mysql.createPool({
   ...connectionOptions,
