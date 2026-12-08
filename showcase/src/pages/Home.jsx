@@ -40,7 +40,10 @@ export default function Home() {
   const introImage = getImage('reception-02');
   const featuredServices = SERVICES.filter((s) => s.featured);
   const { photos, status } = useGalleryPhotos();
-  const featuredGallery = useMemo(() => pickFeatured(photos), [photos]);
+  const featuredGallery = useMemo(
+    () => (status === 'fallback' ? photos.filter((g) => g.featured) : pickFeatured(photos)),
+    [photos, status]
+  );
 
   return (
     <PageTransition>

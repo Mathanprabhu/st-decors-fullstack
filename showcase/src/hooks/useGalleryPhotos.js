@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from '../config/api';
+import { GALLERY } from '../data/gallery';
 import { normalizePhotos, photosSignature } from '../lib/photos';
 
 // status:
-//   'loading' - waiting for the first answer from the API
-//   'ready'   - photos come from the API (the list may be empty)
-//   'error'   - the API is not configured or could not be reached (no stock photos are ever shown)
+//   'loading'  - waiting for the first answer from the API
+//   'ready'    - photos come from the API (the list may be empty)
+//   'fallback' - no API configured, or it could not be reached: built-in sample photos are shown
 let cachedPhotos = null; // last good answer, so moving between pages does not flash a loader
-
-const NOT_CONFIGURED =
-  'The photo server address is not set. Add VITE_API_URL in the hosting settings and redeploy the website.';
 
 async function fetchPhotos(signal) {
   const response = await fetch(`${API_URL}/gallery`, {
@@ -23,16 +21,13 @@ async function fetchPhotos(signal) {
 
 export default function useGalleryPhotos() {
   const [state, setState] = useState(() => {
-    if (!API_URL) return { status: 'error', photos: [], error: NOT_CONFIGURED };
+    if (!API_URL) return { status: 'fallback', photos: GALLERY, error: null };
     if (cachedPhotos) return { status: 'ready', photos: cachedPhotos, error: null };
     return { status: 'loading', photos: [], error: null };
   });
 
   useEffect(() => {
-    if (!API_URL) {
-      console.error(`[ST Decors] ${NOT_CONFIGURED}`);
-      return undefined;
-    }
+    if (!API_URL) return undefined;
 
     let controller = new AbortController();
 
@@ -52,9 +47,9 @@ export default function useGalleryPhotos() {
       } catch (error) {
         if (signal.aborted) return;
         console.warn(`[ST Decors] Could not load photos from ${API_URL}/gallery:`, error.message);
-        // Keep whatever is already on screen; otherwise show the error state.
+        // Keep whatever is already on screen; only fall back to samples if nothing was ever loaded.
         setState((current) =>
-          current.status === 'ready' ? current : { status: 'error', photos: [], error: error.message }
+          current.status === 'ready' ? current : { status: 'fallback', photos: GALLERY, error: error.message }
         );
       }
     };
