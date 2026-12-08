@@ -18,7 +18,8 @@ export const SITE = {
     'Beautiful decorations for every special occasion.',
     
   logo: '/images/logo/st-decors-logo.png',
-  hero: 'https://images.pexels.com/photos/33485972/pexels-photo-33485972.jpeg?auto=compress&cs=tinysrgb&w=2200',
+  // Optional hero background photo (a full https:// address or a path under /public). Empty = plain brand gradient.
+  hero: '',
   heroAlt: 'Elegant wedding stage decorated with flowers and warm lighting',
 };
 

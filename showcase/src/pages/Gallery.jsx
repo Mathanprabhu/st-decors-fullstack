@@ -7,7 +7,6 @@ import ImageLightbox from '../components/ImageLightbox';
 import CTABanner from '../components/CTABanner';
 import usePageMeta from '../hooks/usePageMeta';
 import useGalleryPhotos from '../hooks/useGalleryPhotos';
-import { API_URL } from '../config/api';
 import { CATEGORIES } from '../data/gallery';
 
 const FILTERS = [{ id: 'all', label: 'All' }, ...CATEGORIES];
@@ -49,60 +48,74 @@ export default function Gallery() {
 
       <section className="section-y bg-ivory">
         <div className="container-x">
-          {/* Developer hint only: visitors of the live site never see this. */}
-          {import.meta.env.DEV && status === 'fallback' && API_URL && (
-            <p role="status" className="mb-8 rounded-lg border border-gold/40 bg-gold/10 px-4 py-3 text-center text-sm text-plum-dark">
-              Showing sample photos because the photo server could not be reached at <code>{API_URL}</code>
-              {error ? ` (${error})` : ''}. Start it with <code>npm run dev:server</code> and refresh.
-            </p>
-          )}
-
-          <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Filter gallery by category">
-            {FILTERS.map((f) => (
+          {status === 'error' ? (
+            <div role="alert" className="mx-auto max-w-xl py-12 text-center">
+              <p className="font-serif text-2xl text-plum">Our photos could not be loaded right now.</p>
+              <p className="mt-3 text-plum/70">Please refresh the page, or check back in a little while.</p>
+              {/* Developer hint only: visitors of the live site never see the technical reason. */}
+              {import.meta.env.DEV && error && (
+                <p className="mt-4 rounded-lg border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-plum-dark">
+                  {error}
+                </p>
+              )}
               <button
-                key={f.id}
                 type="button"
-                aria-pressed={active === f.id}
-                onClick={() => selectFilter(f.id)}
-                className={`min-h-[44px] rounded-full border px-5 py-2 text-[0.95rem] font-medium transition-colors duration-300 ${
-                  active === f.id
-                    ? 'border-plum bg-plum text-ivory'
-                    : 'border-plum/30 text-plum hover:border-plum hover:bg-plum/5'
-                }`}
+                onClick={() => window.location.reload()}
+                className="mt-6 min-h-[44px] rounded-full border border-plum px-6 py-2 font-medium text-plum transition-colors hover:bg-plum hover:text-ivory"
               >
-                {f.label}
+                Refresh
               </button>
-            ))}
-          </div>
-
-          {status === 'loading' ? (
-            <div className={gridClasses} aria-busy="true" aria-label="Loading photos">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="mb-4 aspect-[4/5] animate-pulse break-inside-avoid rounded-lg bg-plum/10" />
-              ))}
             </div>
           ) : (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                variants={gridVariants}
-                initial="hidden"
-                animate="show"
-                exit="exit"
-                className={gridClasses}
-              >
-                {items.map((item, i) => (
-                  <GalleryCard key={item.id} item={item} onOpen={() => setLightboxIndex(i)} />
+            <>
+              <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Filter gallery by category">
+                {FILTERS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={active === f.id}
+                    onClick={() => selectFilter(f.id)}
+                    className={`min-h-[44px] rounded-full border px-5 py-2 text-[0.95rem] font-medium transition-colors duration-300 ${
+                      active === f.id
+                        ? 'border-plum bg-plum text-ivory'
+                        : 'border-plum/30 text-plum hover:border-plum hover:bg-plum/5'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
                 ))}
-                {items.length === 0 && (
-                  <p className="col-span-full py-16 text-center text-plum/70">
-                    {active === 'all'
-                      ? 'New event photos will appear here soon.'
-                      : 'No photos in this category yet. Please check back soon.'}
-                  </p>
-                )}
-              </motion.div>
-            </AnimatePresence>
+              </div>
+
+              {status === 'loading' ? (
+                <div className={gridClasses} aria-busy="true" aria-label="Loading photos">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="mb-4 aspect-[4/5] animate-pulse break-inside-avoid rounded-lg bg-plum/10" />
+                  ))}
+                </div>
+              ) : (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={active}
+                    variants={gridVariants}
+                    initial="hidden"
+                    animate="show"
+                    exit="exit"
+                    className={gridClasses}
+                  >
+                    {items.map((item, i) => (
+                      <GalleryCard key={item.id} item={item} onOpen={() => setLightboxIndex(i)} />
+                    ))}
+                    {items.length === 0 && (
+                      <p className="col-span-full py-16 text-center text-plum/70">
+                        {active === 'all'
+                          ? 'New event photos will appear here soon.'
+                          : 'No photos in this category yet. Please check back soon.'}
+                      </p>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </>
           )}
         </div>
       </section>

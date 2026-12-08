@@ -1,12 +1,11 @@
-import { Flower2 } from 'lucide-react';
+import { Flower2, MessageCircle } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
-import SmartImage from '../components/SmartImage';
+import BrandPanel from '../components/BrandPanel';
 import Reveal from '../components/Reveal';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ButtonLink from '../components/ButtonLink';
 import usePageMeta from '../hooks/usePageMeta';
-import { getImage } from '../data/gallery';
 
 const DETAILS = [
   'The type of celebration (wedding, reception, engagement, birthday, baby shower or something else)',
@@ -19,8 +18,6 @@ export default function Contact() {
     'Contact Us | ST Decors',
     'Contact ST Decors on WhatsApp to plan the decoration for your wedding, reception, engagement, birthday or baby shower.'
   );
-
-  const image = getImage('engagement-02');
 
   return (
     <PageTransition>
@@ -54,7 +51,7 @@ export default function Contact() {
 
           <Reveal delay={0.1} className="mx-auto w-full max-w-md">
             <div className="aspect-[4/5] overflow-hidden rounded-b-3xl rounded-t-[999px] bg-plum/10">
-              <SmartImage src={image.src} alt={image.alt} label={image.title} className="h-full w-full object-cover" />
+              <BrandPanel icon={MessageCircle} label="ST Decors" />
             </div>
           </Reveal>
         </div>

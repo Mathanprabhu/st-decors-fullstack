@@ -1,19 +1,16 @@
 import PageTransition from '../components/PageTransition';
 import PageHero from '../components/PageHero';
-import SmartImage from '../components/SmartImage';
+import { Sparkles } from 'lucide-react';
+import BrandPanel from '../components/BrandPanel';
 import Reveal from '../components/Reveal';
 import CTABanner from '../components/CTABanner';
 import usePageMeta from '../hooks/usePageMeta';
-import { getImage } from '../data/gallery';
 
 export default function About() {
   usePageMeta(
     'About Us | ST Decors',
     'At ST Decors, every celebration deserves a beautiful beginning. Elegant, creative decorations for weddings, receptions, engagements, birthdays and baby showers.'
   );
-
-  const main = getImage('wedding-02');
-  const accent = getImage('reception-02');
 
   return (
     <PageTransition>
@@ -43,10 +40,10 @@ export default function About() {
 
           <Reveal delay={0.1} className="relative mx-auto w-full max-w-md pb-12">
             <div className="aspect-[4/5] overflow-hidden rounded-b-3xl rounded-t-[999px] bg-plum/10">
-              <SmartImage src={main.src} alt={main.alt} label={main.title} className="h-full w-full object-cover" />
+              <BrandPanel label="ST Decors" />
             </div>
             <div className="absolute -left-4 bottom-0 h-40 w-40 overflow-hidden rounded-full border-4 border-ivory bg-plum/10 shadow-xl sm:-left-10 sm:h-48 sm:w-48">
-              <SmartImage src={accent.src} alt={accent.alt} label={accent.title} className="h-full w-full object-cover" />
+              <BrandPanel icon={Sparkles} />
             </div>
           </Reveal>
         </div>
