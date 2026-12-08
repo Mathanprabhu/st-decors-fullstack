@@ -1,4 +1,5 @@
-// Gallery photographs are hosted on Pexels CDN and are used under the Pexels free license.
+// These Pexels photos (used under the Pexels free license) decorate the Home hero/intro, About, Contact
+// and Services pages. They are NOT shown in the Gallery: the Gallery shows only photos uploaded in the admin.
 // Replace these URLs with locally owned event photographs when ST Decors has its own portfolio.
 export const CATEGORIES = [
   { id: 'wedding', label: 'Wedding' },
